@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Trips — The Curated Compass</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<% active = 'trips' %>
+<%- include('portal-header') %>
+
+<h1>My Trips</h1>
+<p class="portal-sub">All your travel plans in one place.</p>
+
+<% if (trips.length > 0) { %>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Destination</th>
+      <th>Dates</th>
+      <th>Travelers</th>
+      <th>Status</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% trips.forEach(trip => { %>
+    <tr>
+      <td><strong><%= trip.destination %></strong></td>
+      <td><%= trip.departure_date %> → <%= trip.return_date %></td>
+      <td><%= trip.travelers %></td>
+      <td><span class="badge badge-<%= trip.status %>"><%= trip.status %></span></td>
+      <td style="max-width:200px;"><%= trip.notes || '—' %></td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+</div>
+<% } else { %>
+<div style="text-align:center;padding:3rem;background:white;border-radius:var(--radius);box-shadow:var(--shadow);">
+  <p style="font-size:1.1rem;color:var(--text-light);margin-bottom:1rem;">No trips yet.</p>
+  <a href="/portal/inquiry" class="btn btn-gold">Submit a Trip Inquiry</a>
+</div>
+<% } %>
+
+<%- include('portal-footer') %>
+</body></html>

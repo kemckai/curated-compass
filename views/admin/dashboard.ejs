@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — The Curated Compass</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<% active = 'dashboard' %>
+<%- include('admin-header') %>
+
+<h1>Admin Dashboard</h1>
+<p class="portal-sub">Business overview at a glance.</p>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.clients %></div>
+    <div class="stat-label">Clients</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.inquiries %></div>
+    <div class="stat-label">Inquiries</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.trips %></div>
+    <div class="stat-label">Trips</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.testimonials %></div>
+    <div class="stat-label">Testimonials</div>
+  </div>
+</div>
+
+<div class="card-grid" style="margin-top:2rem;">
+  <a href="/admin/inquiries" class="card" style="padding:2rem;text-decoration:none;text-align:center;">
+    <span style="font-size:2rem;">📬</span>
+    <h3 style="margin-top:.5rem;">Manage Inquiries</h3>
+    <p style="color:var(--text-light);font-size:.9rem;">Review and respond to client inquiries</p>
+  </a>
+  <a href="/admin/clients" class="card" style="padding:2rem;text-decoration:none;text-align:center;">
+    <span style="font-size:2rem;">👥</span>
+    <h3 style="margin-top:.5rem;">Manage Clients</h3>
+    <p style="color:var(--text-light);font-size:.9rem;">View registered client accounts</p>
+  </a>
+  <a href="/admin/testimonials" class="card" style="padding:2rem;text-decoration:none;text-align:center;">
+    <span style="font-size:2rem;">⭐</span>
+    <h3 style="margin-top:.5rem;">Manage Testimonials</h3>
+    <p style="color:var(--text-light);font-size:.9rem;">Add, edit, or remove client reviews</p>
+  </a>
+</div>
+
+<%- include('admin-footer') %>
+</body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — The Curated Compass</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<% active = 'dashboard' %>
+<%- include('portal-header') %>
+
+<h1>Welcome back, <%= user.full_name.split(' ')[0] %> ✦</h1>
+<p class="portal-sub">Here's an overview of your upcoming travel plans.</p>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-number"><%= trips.length %></div>
+    <div class="stat-label">Active Trips</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= trips.filter(t => t.status === 'booked').length %></div>
+    <div class="stat-label">Booked</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= trips.filter(t => t.status === 'planning').length %></div>
+    <div class="stat-label">In Planning</div>
+  </div>
+</div>
+
+<% if (trips.length > 0) { %>
+<h2 style="margin-bottom:1rem;">Upcoming Trips</h2>
+<div class="card-grid">
+  <% trips.forEach(trip => { %>
+  <div class="card" style="padding:1.5rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;">
+      <h3 style="font-size:1.1rem;"><%= trip.destination %></h3>
+      <span class="badge badge-<%= trip.status %>"><%= trip.status %></span>
+    </div>
+    <p style="color:var(--text-light);font-size:.9rem;">📅 <%= trip.departure_date %> → <%= trip.return_date %></p>
+    <p style="color:var(--text-light);font-size:.9rem;">👥 <%= trip.travelers %> traveler<%= trip.travelers > 1 ? 's' : '' %></p>
+    <% if (trip.notes) { %><p style="margin-top:.5rem;font-size:.85rem;color:var(--charcoal);"><%= trip.notes %></p><% } %>
+  </div>
+  <% }) %>
+</div>
+<% } else { %>
+<div style="text-align:center;padding:3rem;background:white;border-radius:var(--radius);box-shadow:var(--shadow);">
+  <p style="font-size:1.2rem;color:var(--text-light);margin-bottom:1rem;">No trips yet — let's change that!</p>
+  <a href="/portal/inquiry" class="btn btn-gold">Plan a Trip</a>
+</div>
+<% } %>
+
+<%- include('portal-footer') %>
+</body></html>

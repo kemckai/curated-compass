@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Curated Compass — Luxury Travel Design</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<%- include('partials/nav') %>
+
+<div class="hero">
+  <h1>Your Journey, Curated</h1>
+  <p>Luxury travel design services — because extraordinary destinations deserve extraordinary planning.</p>
+  <a href="/contact" class="btn btn-gold">Start Planning</a>
+</div>
+
+<section class="section section-white">
+  <div class="container">
+    <h2 class="section-title">Welcome to The Curated Compass</h2>
+    <p class="section-sub">Every trip is a story waiting to be told. Let us write yours.</p>
+    <div style="max-width:700px;margin:0 auto;text-align:center;color:#718096;line-height:1.8;">
+      <p>At The Curated Compass, we believe travel should be transformative — not transactional. Whether it's a romantic escape along the Amalfi Coast, a family safari in Kenya, or a private yacht through the Greek islands, we design every detail so you can simply be present.</p>
+      <p style="margin-top:1rem;">As a Virtuoso Travel Advisor and Uniglobe affiliate, we unlock exclusive perks, upgrades, and insider access that you simply cannot find online.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-warm">
+  <div class="container">
+    <h2 class="section-title">Featured Destinations</h2>
+    <p class="section-sub">Explore our most sought-after getaways</p>
+    <div class="card-grid card-grid-3">
+      <a href="/destinations" class="card" style="text-decoration:none;">
+        <div class="card-img grad-caribbean"><h3>Caribbean</h3></div>
+        <div class="card-body"><p>Crystal waters, white sand, and island rhythm. The ultimate escape.</p></div>
+      </a>
+      <a href="/destinations" class="card" style="text-decoration:none;">
+        <div class="card-img grad-greece"><h3>Greece</h3></div>
+        <div class="card-body"><p>Ancient ruins meet azure seas. Santorini sunsets await.</p></div>
+      </a>
+      <a href="/destinations" class="card" style="text-decoration:none;">
+        <div class="card-img grad-africa"><h3>African Safari</h3></div>
+        <div class="card-body"><p>Witness the wild. Luxury lodges, expert guides, unforgettable moments.</p></div>
+      </a>
+      <a href="/destinations" class="card" style="text-decoration:none;">
+        <div class="card-img grad-hawaii"><h3>Hawaii</h3></div>
+        <div class="card-body"><p>Tropical paradise with aloha spirit. From Maui to the Big Island.</p></div>
+      </a>
+      <a href="/destinations" class="card" style="text-decoration:none;">
+        <div class="card-img grad-alaska"><h3>Alaska</h3></div>
+        <div class="card-body"><p>Glaciers, wildlife, and vast wilderness. Nature at its grandest.</p></div>
+      </a>
+      <a href="/destinations" class="card" style="text-decoration:none;">
+        <div class="card-img grad-italy"><h3>Italy</h3></div>
+        <div class="card-body"><p>La dolce vita. Art, wine, history, and cuisine beyond compare.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <h2 class="section-title">What Our Travelers Say</h2>
+    <p class="section-sub">Real stories from real journeys</p>
+    <div class="card-grid">
+      <% testimonials.forEach(t => { %>
+      <div class="card testimonial-card">
+        <div class="testimonial-stars"><%= '⭐'.repeat(t.rating) %></div>
+        <p class="testimonial-text">"<%= t.review_text %>"</p>
+        <p class="testimonial-author"><%= t.client_name %></p>
+        <p class="testimonial-dest"><%= t.destination %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:linear-gradient(135deg,#1a365d,#2c5282);color:white;text-align:center;">
+  <div class="container">
+    <h2 style="color:white;font-size:2rem;margin-bottom:1rem;">Ready to Start Your Journey?</h2>
+    <p style="opacity:.85;max-width:500px;margin:0 auto 2rem;">Whether you know exactly where you want to go or need inspiration, we are here to design your perfect trip.</p>
+    <a href="/contact" class="btn btn-gold">Get in Touch</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+</body>
+</html>

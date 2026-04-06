@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials — The Curated Compass</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<% active = 'testimonials' %>
+<%- include('admin-header') %>
+
+<h1>Manage Testimonials</h1>
+<p class="portal-sub">Add and manage client reviews displayed on the site.</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
+
+  <div>
+    <h2 style="margin-bottom:1rem;">Add New Testimonial</h2>
+    <div style="background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem;">
+      <form method="POST" action="/admin/testimonials">
+        <div class="form-group">
+          <label>Client Name</label>
+          <input type="text" name="client_name" class="form-input" required placeholder="e.g. Sarah & David K.">
+        </div>
+        <div class="form-group">
+          <label>Destination</label>
+          <input type="text" name="destination" class="form-input" required placeholder="e.g. Santorini, Greece">
+        </div>
+        <div class="form-group">
+          <label>Rating (1-5)</label>
+          <select name="rating" class="form-input">
+            <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+            <option value="4">⭐⭐⭐⭐ (4)</option>
+            <option value="3">⭐⭐⭐ (3)</option>
+            <option value="2">⭐⭐ (2)</option>
+            <option value="1">⭐ (1)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Review</label>
+          <textarea name="review_text" class="form-input" required placeholder="Client's testimonial..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-navy">Add Testimonial</button>
+      </form>
+    </div>
+  </div>
+
+  <div>
+    <h2 style="margin-bottom:1rem;">Current Testimonials (<%= testimonials.length %>)</h2>
+    <% testimonials.forEach(t => { %>
+    <div style="background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem;margin-bottom:1rem;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div style="color:var(--gold);margin-bottom:.25rem;"><%= '⭐'.repeat(t.rating) %></div>
+          <strong><%= t.client_name %></strong>
+          <span style="color:var(--text-light);font-size:.85rem;"> — <%= t.destination %></span>
+        </div>
+        <form method="POST" action="/admin/testimonials/<%= t.id %>/delete" onsubmit="return confirm('Delete this testimonial?')">
+          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      </div>
+      <p style="margin-top:.5rem;font-size:.9rem;color:var(--charcoal);font-style:italic;">"<%= t.review_text.substring(0, 150) %><%= t.review_text.length > 150 ? '...' : '' %>"</p>
+    </div>
+    <% }) %>
+  </div>
+
+</div>
+
+<%- include('admin-footer') %>
+</body></html>

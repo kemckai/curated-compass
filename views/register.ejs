@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — The Curated Compass</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<%- include('partials/nav') %>
+
+<div class="hero hero-sm">
+  <h1>Create Your Account</h1>
+  <p>Join The Curated Compass to manage your trips and connect with us</p>
+</div>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="form-card">
+      <h2 style="text-align:center;margin-bottom:1.5rem;">Register</h2>
+      <form method="POST" action="/register">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" name="full_name" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" name="email" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" name="phone" class="form-input">
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" name="password" class="form-input" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label>Confirm Password *</label>
+          <input type="password" name="password2" class="form-input" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-navy" style="width:100%;margin-top:.5rem;">Create Account</button>
+      </form>
+      <p style="text-align:center;margin-top:1.5rem;color:#718096;font-size:.9rem;">
+        Already have an account? <a href="/login" style="color:#c9a84c;font-weight:600;">Sign in here</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+</body>
+</html>

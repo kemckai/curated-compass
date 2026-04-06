@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clients — The Curated Compass</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<% active = 'clients' %>
+<%- include('admin-header') %>
+
+<h1>Registered Clients</h1>
+<p class="portal-sub"><%= clients.length %> client accounts</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Registered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% clients.forEach(client => { %>
+    <tr>
+      <td><strong><%= client.full_name %></strong></td>
+      <td><%= client.email %></td>
+      <td><%= client.phone || '—' %></td>
+      <td><%= new Date(client.created_at).toLocaleDateString() %></td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+</div>
+
+<%- include('admin-footer') %>
+</body></html>
